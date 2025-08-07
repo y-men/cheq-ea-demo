@@ -1,0 +1,16 @@
+version: '2.3'
+services:
+  superset:
+    image: apache/superset:latest
+    init: true
+    ports:
+      - "8088:8088"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # Fixed typo in host.sqlite.internal
+    volumes:
+      - ./superset_config.py:/app/pythonpath/superset_config.py
+      - ./sqlite:/app/sqlite
+    environment:
+      - SQLALCHEMY_DATABASE_URI=sqlite:////app/sqlite/superset.db
+      - SUPERSET_FEATURE_EMBEDDED_SUPERSET=true
+      - SUPERSET_CONFIG_PATH=/app/pythonpath/superset_config.py

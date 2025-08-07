@@ -1,0 +1,61 @@
+.layout {
+    display: flex;
+    min-width: 80vw;
+    min-height: 80vh
+}
+
+.sidebar {
+    position: sticky; /* Change to sticky */
+    width: 100px;
+    padding: 20px;
+    /* Keep to the left of the screen */
+    left: 0;
+    border-right: 1px solid #ccc;
+    /*transform: translateX(10px); !* Moves it 10px from the left *!*/
+    overflow-y: auto;
+}
+
+.navList {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.navItem {
+    padding: 10px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.navItem:hover {
+    font-weight: bold;
+}
+
+.navItem.active {
+    font-weight: bold;
+}
+
+.main {
+    flex: 1;
+    margin-left: 200px; /* Same as sidebar width */
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 10px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 10px;
+    }
+}
